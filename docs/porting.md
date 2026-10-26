@@ -23,11 +23,15 @@ ground nobody checked.
 Upstream history answers this better than any summary kept here:
 
     git log @atproto/pds@0.5.60..@atproto/pds@<newer> -- \
-      packages/pds/src packages/repo/src packages/oauth-provider/src lexicons/
+      packages/pds/src packages/repo/src packages/oauth/ lexicons/
 
 Read the commits rather than the releases. A patch version is usually nothing
 but dependency bumps, and `packages/pds/CHANGELOG.md` is best used as an index
 into the pull requests.
+
+Check each path still resolves before believing a quiet answer. `git log` over
+a path upstream has moved prints nothing and exits zero, which reads exactly
+like a release that touched nothing.
 
 Copy the interop files in `fixtures` again while you are there. A vector
 that upstream changed is the cheapest possible notice that a rule did too.
