@@ -1794,7 +1794,7 @@ fn plan(
         }
 
         writes.push(write.clone());
-        let links = write.record().map(backlink::of).unwrap_or_default();
+        let links = write.record().map_or_default(backlink::of);
         let blobs = write
             .record()
             .map(blobref::of)

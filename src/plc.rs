@@ -493,8 +493,7 @@ impl Client {
         let said = Limited::new(response.into_body(), REFUSAL)
             .collect()
             .await
-            .map(|body| String::from_utf8_lossy(&body.to_bytes()).into_owned())
-            .unwrap_or_default();
+            .map_or_default(|body| String::from_utf8_lossy(&body.to_bytes()).into_owned());
         if status.is_server_error() {
             // A failure to answer rather than an answer, so what it did with
             // the operation is still open.
