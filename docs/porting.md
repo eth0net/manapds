@@ -5,8 +5,8 @@ tell what has changed since.
 
 ## The pin
 
-    3b6c48d3f
-    @atproto/pds@0.5.44
+    e249c2d63
+    @atproto/pds@0.5.60
 
 The hash is the pin and the tag is there to read it by, with a branch in the
 tag's place where the commit carries none. A tag on its own names nothing a
@@ -22,7 +22,7 @@ ground nobody checked.
 
 Upstream history answers this better than any summary kept here:
 
-    git log @atproto/pds@0.5.44..@atproto/pds@<newer> -- \
+    git log @atproto/pds@0.5.60..@atproto/pds@<newer> -- \
       packages/pds/src packages/repo/src packages/oauth-provider/src lexicons/
 
 Read the commits rather than the releases. A patch version is usually nothing

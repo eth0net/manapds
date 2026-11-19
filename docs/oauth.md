@@ -37,6 +37,14 @@ The scope granted is what the token response says, not what the request asked
 for, and a client that assumes otherwise fails on its first write. So the
 grant is recorded per token and enforced on every call.
 
+Which means the thing written down is the narrowed set and never the request.
+Upstream built its consent record out of the parameters that arrived, so a
+value somebody had unticked on the screen was stored as though they had agreed
+to it ([#5743](https://github.com/bluesky-social/atproto/pull/5743)). The
+record and the code have to come from one intersection, taken once, and a
+request that loses `atproto` on the way through that is refused rather than
+carried on with whatever survived.
+
 ## Loopback clients
 
 A client at `http://localhost` registers no document: the server builds one
