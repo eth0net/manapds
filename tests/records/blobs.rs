@@ -13,9 +13,10 @@ fn files(directory: &std::path::Path) -> usize {
 /// Puts every file in a directory this many hours into the past, which is the
 /// only way a test reaches a window measured in them.
 fn aged(directory: &std::path::Path, hours: i64) {
-    let when = std::time::SystemTime::from(
+    let when = std::time::SystemTime::try_from(
         jiff::Timestamp::now() - jiff::SignedDuration::from_hours(hours),
-    );
+    )
+    .expect("a recent instant fits");
     for entry in std::fs::read_dir(directory).expect("a directory") {
         std::fs::File::options()
             .write(true)

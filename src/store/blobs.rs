@@ -268,7 +268,9 @@ fn sweep(
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
         entries => entries?,
     };
-    let cutoff = std::time::SystemTime::from(cutoff);
+    // jiff carries instants the platform clock type cannot, which a cutoff
+    // taken from now and a window never reaches.
+    let cutoff = std::time::SystemTime::try_from(cutoff).expect("a recent instant fits");
     let mut swept = Vec::new();
     for entry in entries {
         let entry = entry?;

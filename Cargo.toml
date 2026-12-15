@@ -26,7 +26,7 @@ hyper = { version = "1.13.1", default-features = false, features = ["client", "h
 hyper-rustls = { version = "0.27.11", default-features = false, features = ["http1", "ring", "webpki-roots"] }
 hyper-util = { version = "0.1.22", default-features = false, features = ["client-legacy", "http1", "tokio"] }
 ipld-core = { version = "0.4.3", features = ["serde"] }
-jiff = { version = "0.2.46", default-features = false, features = ["std"] }
+jiff = { version = "1.1.1", default-features = false, features = ["std"] }
 k256 = { version = "0.14.0", default-features = false, features = ["ecdsa", "std"] }
 p256 = { version = "0.14.0", default-features = false, features = ["ecdsa", "std"] }
 rand = "0.10.5"
