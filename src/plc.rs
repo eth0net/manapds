@@ -265,10 +265,24 @@ pub struct Client {
 
 impl Client {
     /// Points at a directory.
+    ///
+    /// # Panics
+    ///
+    /// If the cipher suites compiled in cover none of rustls' default protocol
+    /// versions, which is a build that cannot speak TLS at all.
     #[must_use]
+    #[expect(
+        deprecated,
+        reason = "ring is the provider this is built against; the replacement \
+                  is aws-lc-rs, whose post-quantum suites cost a C toolchain \
+                  this server has no use for yet"
+    )]
     pub fn new(url: impl Into<String>) -> Self {
         let tls = hyper_rustls::HttpsConnectorBuilder::new()
-            .with_webpki_roots()
+            // Named rather than left to the process default, which nothing
+            // here installs and which would fail at the first connection.
+            .with_provider_and_webpki_roots(rustls::crypto::ring::default_provider())
+            .expect("ring offers the default protocol versions")
             // Plain HTTP as well, because a directory run for a test is served
             // over it and the address is configuration either way.
             .https_or_http()
