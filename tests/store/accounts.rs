@@ -251,6 +251,28 @@ fn a_code_that_was_disabled_or_taken_down_with_its_account_is_not_available() {
 }
 
 #[test]
+fn an_app_password_name_the_account_already_holds_is_named_as_taken() {
+    let mut accounts = Accounts::memory().expect("opens");
+    accounts
+        .create(&registration("alice.example.com", "alice@example.com"))
+        .expect("creates");
+    let password = AppPassword {
+        name: "phone".to_owned(),
+        privileged: false,
+    };
+    accounts
+        .create_app_password(&account(), &password, "a hash")
+        .expect("writes");
+
+    assert!(matches!(
+        accounts
+            .create_app_password(&account(), &password, "another hash")
+            .expect_err("a clash"),
+        Error::AppPasswordTaken
+    ));
+}
+
+#[test]
 fn an_app_password_is_found_by_its_hash_and_revoked_by_its_name() {
     let mut accounts = Accounts::memory().expect("opens");
     accounts
