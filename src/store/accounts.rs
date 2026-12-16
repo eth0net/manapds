@@ -763,7 +763,7 @@ impl Accounts {
 fn reused(error: rusqlite::Error) -> Error {
     match &error {
         rusqlite::Error::SqliteFailure(code, _)
-            if code.extended_code == rusqlite::ffi::SQLITE_CONSTRAINT_PRIMARYKEY =>
+            if code.extended_code.get() == rusqlite::ffi::SQLITE_CONSTRAINT_PRIMARYKEY =>
         {
             Error::AppPasswordTaken
         }
@@ -779,7 +779,7 @@ fn taken(error: rusqlite::Error) -> Error {
     let rusqlite::Error::SqliteFailure(code, Some(message)) = &error else {
         return Error::Sqlite(error);
     };
-    if code.extended_code != rusqlite::ffi::SQLITE_CONSTRAINT_UNIQUE {
+    if code.extended_code.get() != rusqlite::ffi::SQLITE_CONSTRAINT_UNIQUE {
         return Error::Sqlite(error);
     }
     if message.contains("actor_handle_lower_idx") {
